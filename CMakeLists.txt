@@ -158,8 +158,9 @@ CPMAddPackage(
 )
 
 CPMAddPackage(
-    NAME              concurrentqueue 
-    GIT_TAG           master
+    NAME              concurrentqueue
+    GIT_TAG           f8ea55c7e889fe9ba009eee166283ea24a531001
+    #GIT_TAG           master
     GITHUB_REPOSITORY cameron314/concurrentqueue
 )
 
@@ -221,7 +222,8 @@ endif ()
 
 CPMAddPackage(
     NAME              MathGeoLib
-    GIT_TAG           origin/winver
+    GIT_TAG           27835a3db36d3f8c458af3769f35ced602e490de
+    #GIT_TAG           origin/winver
     GITHUB_REPOSITORY tksuoran/MathGeoLib
 )
 
@@ -294,7 +296,11 @@ CPMAddPackage(
 )
 
 if (${ERHE_TERMINAL_LIBRARY} STREQUAL "cpp-terminal")
-    CPMAddPackage(NAME cpp-terminal GITHUB_REPOSITORY jupyter-xeus/cpp-terminal)
+    CPMAddPackage(
+        NAME              cpp-terminal
+        GIT_TAG           9f8a542ccd43f21946763318175461a76208af44
+        GITHUB_REPOSITORY jupyter-xeus/cpp-terminal
+    )
     message(STATUS "Erhe configured to use cpp-terminal.")
     add_definitions(-DERHE_TERMINAL_LIBRARY_CPP_TERMINAL)
 else ()
@@ -389,7 +395,8 @@ endif ()
 if (${ERHE_TEXT_LAYOUT_LIBRARY} STREQUAL "harfbuzz")
     CPMAddPackage(
         NAME              harfbuzz
-        GIT_TAG           fix-bigobj
+        GIT_TAG           656001851c930687f48e09842461dda2b04741e9
+        #GIT_TAG           fix-bigobj
         GITHUB_REPOSITORY tksuoran/harfbuzz
     )
     message(STATUS "Erhe configured to use harfbuzz for text layout.")
