@@ -41,6 +41,13 @@ auto get_pointf(const GEO::MeshVertices& mesh_vertices, GEO::index_t vertex) -> 
     return GEO::vec3f{p[0], p[1], p[2]};
 }
 
+// Replaces deprecated GEO::transform_point(M, p): column vector, divided by w
+static auto transform_point_homogeneous(const GEO::mat4f& transform, const GEO::vec3f p) -> GEO::vec3f
+{
+    const GEO::vec4f q = transform * GEO::vec4f{p.x, p.y, p.z, 1.0f};
+    return GEO::vec3f{q.x / q.w, q.y / q.w, q.z / q.w};
+}
+
 const GEO::vec3f& mesh_vertexf(const GEO::Mesh& M, GEO::index_t v) {
     geo_debug_assert(M.vertices.dimension() >= 3);
     return *(const GEO::vec3f*) (M.vertices.single_precision_point_ptr(v));
@@ -462,7 +469,7 @@ void generate_mesh_facet_texture_coordinates(GEO::Mesh& mesh, GEO::index_t facet
         const GEO::index_t corner          = mesh_facets.corner(facet, i);
         const GEO::index_t vertex          = mesh_facets.vertex(facet, i);
         const GEO::vec3f   position        = get_pointf(mesh_vertices, vertex);
-        const GEO::vec3f   planar_position = GEO::transform_point(inverse_transform, position);
+        const GEO::vec3f   planar_position = transform_point_homogeneous(inverse_transform, position);
         const GEO::vec2f   uv              = GEO::vec2f{planar_position.x, planar_position.y};
         unscaled_uvs.emplace_back(corner, uv);
         const float distance = GEO::length(uv);
@@ -719,7 +726,7 @@ void transform_mesh(
 
     for (GEO::index_t vertex : source_mesh.vertices) {
         const GEO::vec3f p           = get_pointf(source_mesh.vertices, vertex);
-        const GEO::vec3f transformed = GEO::transform_point(transform, p);
+        const GEO::vec3f transformed = transform_point_homogeneous(transform, p);
         set_pointf(destination_mesh.vertices, vertex, transformed);
     }
 
@@ -813,7 +820,7 @@ void Geometry::merge_with_transform(const Geometry& src, const GEO::mat4f& trans
 
     for (GEO::index_t src_vertex : src_mesh.vertices) {
         const GEO::vec3f   p           = get_pointf(src_mesh.vertices, src_vertex);
-        const GEO::vec3f   transformed = GEO::transform_point(transform, p);
+        const GEO::vec3f   transformed = transform_point_homogeneous(transform, p);
         const GEO::index_t dst_vertex  = dst_base_vertex + src_vertex;
         set_pointf(dst_mesh.vertices, dst_vertex, transformed);
         log_geometry->trace("add transformed src vertex {} dst vertex {} position = {}", src_vertex, dst_vertex, transformed);
