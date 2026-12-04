@@ -21,6 +21,9 @@ project(
     LANGUAGES    C CXX
 )
 
+# CMake 4.x removed compatibility with cmake_minimum_required() < 3.5, which several dependencies (e.g. MathGeoLib) still use
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+
 include(cmake/CPM.cmake)
 
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
@@ -105,7 +108,8 @@ endif()
 
 CPMAddPackage(
     NAME              geogram
-    GIT_TAG           pull_requests
+    # Pinned to pull_requests head; see GEO_NO_PARALLEL_STL / tbb workaround below
+    GIT_TAG           daf9e1925c668a047dc8b50edb7d3591566f5071
     GITHUB_REPOSITORY tksuoran/geogram
     #VERSION            1.9.2
     #GITHUB_REPOSITORY  BrunoLevy/geogram
@@ -124,6 +128,20 @@ CPMAddPackage(
               "GEOGRAM_WITH_GARGANTUA OFF"
                     "GEOGRAM_WITH_TBB OFF"
 )
+
+# Since upstream geogram 45991754 (2026-04), geogram uses the C++17 parallel STL and
+# unconditionally links libtbb on Linux, ignoring GEOGRAM_WITH_TBB. Disable the
+# parallel STL (also for headers erhe includes) and drop the forced tbb dependency.
+if (TARGET geogram)
+    target_compile_definitions(geogram PUBLIC GEO_NO_PARALLEL_STL)
+    foreach (property LINK_LIBRARIES INTERFACE_LINK_LIBRARIES)
+        get_target_property(geogram_libs geogram ${property})
+        if (geogram_libs)
+            list(REMOVE_ITEM geogram_libs tbb)
+            set_target_properties(geogram PROPERTIES ${property} "${geogram_libs}")
+        endif ()
+    endforeach ()
+endif ()
 
 CPMAddPackage(
     NAME              fmt

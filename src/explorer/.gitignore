@@ -1,7 +1,6 @@
 log.txt
-editor
-editor.exe
-net-test
+graph-explorer
+graph-explorer.exe
 Debug
 Release
 RelWithDebInfo
