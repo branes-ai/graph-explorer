@@ -23,5 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - geogram is pinned to commit `daf9e192` (head of `tksuoran/geogram` `pull_requests`)
   instead of tracking the floating branch. (#2)
+- concurrentqueue, MathGeoLib, harfbuzz and cpp-terminal are pinned to commits instead of
+  floating branches. domain_flow intentionally keeps tracking `main`.
 - `src/explorer/.gitignore` now ignores the `graph-explorer` executable, which the build
   writes into `src/explorer/`. (#2)
