@@ -53,8 +53,8 @@ Building on a fresh Ubuntu host needs X11/Wayland/GL development packages, for e
 installed on the build machine during this session.
 
 ## Follow-ups
-- Remaining floating CPM refs could drift the same way: `concurrentqueue` (`master`),
-  `domain_flow` (`main`), MathGeoLib (`origin/winver`), harfbuzz (`fix-bigobj`). Consider
-  pinning them to commits.
+- ~~Pin the remaining floating CPM refs.~~ Done in a follow-up: `concurrentqueue`,
+  MathGeoLib, harfbuzz and `cpp-terminal` are pinned to commits. `domain_flow` deliberately
+  keeps tracking `main` so the explorer picks up its changes as they land.
 - There is no CI build; the only PR check is CodeRabbit. A Linux and Windows build workflow
   would have caught this drift early.
